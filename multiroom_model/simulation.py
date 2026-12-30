@@ -16,7 +16,6 @@
 # ############################################################################ #
 
 from typing import List, Tuple, Dict, Any
-import math
 
 from .aperture_flow_calculations import ApertureFlowCalculator
 from .room_chemistry import RoomChemistry
@@ -139,11 +138,7 @@ class Simulation:
         if self._wind_definition is None:
             return 0, 0
         else:
-            wind_speed = self._wind_definition.wind_speed.value_at_time(time)
-            wind_direction = self._wind_definition.wind_direction.value_at_time(time)
-            wind_direction_in_radians = wind_direction if self._wind_definition.in_radians else math.radians(
-                wind_direction)
-            return wind_speed, wind_direction_in_radians
+            return self._wind_definition.state_at_time(time)
 
     # +++++++++++++++++++++++++++++++++++++++++++++++++++++
     def _apply_wind(self, pool, time, t_interval, room_results):
